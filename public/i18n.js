@@ -21,6 +21,7 @@ document.documentElement.lang=saved;
 
 /* [o'zbekcha, inglizcha, ruscha] */
 const D=[
+["Parolni ko'rsatish","Show password","Показать пароль"],["Parolni yashirish","Hide password","Скрыть пароль"],
 ["Interaktiv mashg'ulot: IPv4 subnetting","Interactive session: IPv4 subnetting","Интерактивное занятие: IPv4 subnetting"],["Topshiriqlar generatori va 15 savollik test banki →","Task generator and a 15-question test bank →","Генератор задач и банк из 15 тестов →"],
 ["Hujjatlar","Documents","Документы"],["O'quv-metodik majmua","Teaching materials package","Учебно-методический комплекс"],
 ["Elektron o'quv kursining konsepsiyasi, o'quv-metodik rejasi, ma'ruza matni, taqdimot, interaktiv mashg'ulot va platforma tavsifi. Hujjatlar faqat sayt ichida ochiladi.","The e-course concept, syllabus, lecture text, slides, interactive session and platform description. Documents open only inside the site.","Концепция электронного курса, учебно-методический план, текст лекции, презентация, интерактивное занятие и описание платформы. Документы открываются только на сайте."],
