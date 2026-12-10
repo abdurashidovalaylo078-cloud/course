@@ -5,3 +5,6 @@ tizim/
 node_modules/
 *.log
 .claude/
+public/_files/
+TarmoqAkademiya.lnk
+.netlify/

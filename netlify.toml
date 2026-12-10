@@ -1,0 +1,25 @@
+# Netlify sozlamasi: sahifalar public/ papkasidan, server esa netlify/functions/api.mjs funksiyasidan ishlaydi
+[build]
+  publish = "public"
+  command = "node tools/netlify-build.js"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  included_files = ["course-data.js", "course-i18n.js", "videos-data.js", "theory-data.js", "assistant.js", "materials-src/**"]
+
+[[redirects]]
+  from = "/verify/*"
+  to = "/verify.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/practice"
+  to = "/practice.html"
+  status = 200
