@@ -429,7 +429,12 @@ export default async (req, context) => {
     get: k => s.get(enc(k), { type: 'json' }).then(v => v ?? null),
     set: (k, v) => s.setJSON(enc(k), v),
     del: k => s.delete(enc(k)),
-    keys: async p => { const out = []; for await (const page of s.list({ prefix: enc(p), paginate: true })) for (const b of page.blobs) out.push(decodeURIComponent(b.key)); return out; }
+    // Netlify Blobs kalitdagi %2F ni "/" qilib saqlaydi, shuning uchun ikkala ko'rinishdagi prefiks bilan qidiramiz
+    keys: async p => {
+      const out = new Set();
+      for (const prefix of new Set([p, enc(p)])) for await (const page of s.list({ prefix, paginate: true })) for (const b of page.blobs) out.add(decodeURIComponent(b.key));
+      return [...out].filter(k => k.startsWith(p));
+    }
   };
   return handle(req, { store, siteId: context?.site?.id, ip: context?.ip });
 };
