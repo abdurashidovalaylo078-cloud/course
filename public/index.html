@@ -496,8 +496,6 @@ details.faq p{font-size:13.5px;color:var(--ink-2);margin-top:8px}
 .prac-link{display:flex;gap:12px;align-items:center;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}
 .prac-link:hover{border-color:var(--primary)}
 .prac-link b{display:block;font-size:14.5px}.prac-link small{color:var(--muted);font-size:12.5px}
-.adm-btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-@media (max-width:700px){.adm-btn span{display:none}}
 .modal.doc{max-width:1060px;padding:24px}
 .modal.doc .pdf-box{border-radius:14px;overflow:hidden;margin-top:14px;border:0}
 .modal.doc .pdf-pages{max-height:calc(88vh - 190px)}
@@ -936,7 +934,7 @@ async function loadAll(){
 const navAuth=document.getElementById('navAuth');
 function renderNav(){
   navAuth.innerHTML=me
-    ?(isAdmin()?`<a class="btn btn-primary btn-sm adm-btn" href="/admin" title="Admin paneli"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Admin paneli</span></a>`:'')+`<button type="button" class="uchip" data-info="profile" title="Mening profilim" aria-label="Mening profilim"><span class="ava">${esc(me.name.trim()[0]||'?').toUpperCase()}</span><span class="un"><b>${esc(me.name)}</b><small>${isAdmin()?"Administrator":isTeacher()?"O'qituvchi":'Talaba'}</small></span></button><button class="btn btn-ghost btn-sm" id="logoutBtn">Chiqish</button>`
+    ?`<button type="button" class="uchip" data-info="profile" title="Mening profilim" aria-label="Mening profilim"><span class="ava">${esc(me.name.trim()[0]||'?').toUpperCase()}</span><span class="un"><b>${esc(me.name)}</b><small>${isAdmin()?"Administrator":isTeacher()?"O'qituvchi":'Talaba'}</small></span></button><button class="btn btn-ghost btn-sm" id="logoutBtn">Chiqish</button>`
     :`<button class="btn btn-ghost btn-sm" data-auth="login">Kirish</button><button class="btn btn-primary btn-sm reg" data-auth="register">Ro'yxatdan o'tish</button>`;
   const lo=document.getElementById('logoutBtn');
   if(lo)lo.onclick=async()=>{try{await api('/api/logout',{method:'POST'})}catch{}me=null;if(!player.hidden)closePlayer();toast('Tizimdan chiqdingiz');loadAll()};
