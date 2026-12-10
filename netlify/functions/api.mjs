@@ -42,9 +42,16 @@ const safeEqual = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const isStaff = u => !!u && (u.role === 'teacher' || u.role === 'admin');
 const isFree = u => !!u && u.role === 'teacher';
-// Netlify sozlamasidagi ADMIN_EMAILS ro'yxatidagi emaillar har doim administrator bo'ladi
-const ADMINS = () => new Set(String(process.env.ADMIN_EMAILS || '').toLowerCase().split(/[\s,;]+/).filter(Boolean));
-const withRole = u => (u && ADMINS().has(String(u.email).toLowerCase()) ? { ...u, role: 'admin' } : u);
+// Netlify sozlamasidagi ADMIN_EMAILS ro'yxatidagi emaillar har doim administrator,
+// TEACHER_EMAILS ro'yxatidagilar esa (admin bo'lmasa) o'qituvchi bo'ladi
+const emailSet = v => new Set(String(v || '').toLowerCase().split(/[\s,;]+/).filter(Boolean));
+const withRole = u => {
+  if (!u) return u;
+  const e = String(u.email).toLowerCase();
+  if (emailSet(process.env.ADMIN_EMAILS).has(e)) return { ...u, role: 'admin' };
+  if (emailSet(process.env.TEACHER_EMAILS).has(e) && u.role !== 'admin') return { ...u, role: 'teacher' };
+  return u;
+};
 const publicUser = u => u && ({ id: u.id, name: u.name, email: u.email, role: u.role, created: u.created });
 const certJson = c => c && { id: c.id, name: c.name, avg: c.avg, issued: c.issued };
 const fileSecret = siteId => crypto.createHash('sha256').update('ta-files:' + (siteId || 'local')).digest('hex').slice(0, 24);
