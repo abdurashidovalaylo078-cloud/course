@@ -971,7 +971,10 @@ function renderAuth(mode,msg,emailVal){
     const btn=form.querySelector('button[type=submit]');btn.disabled=true;
     try{
       const d=await api('/api/'+(reg?'register':'login'),{method:'POST',json:body});
-      me=d.user;lastEmail.set(me.email);const then=afterAuth;closeModal();
+      me=d.user;lastEmail.set(me.email);const then=afterAuth;
+      // Brauzerga parolni saqlashni taklif qilamiz (Chrome/Edge "Parolni saqlash" oynasi)
+      try{if(window.PasswordCredential&&navigator.credentials)await navigator.credentials.store(new PasswordCredential({id:body.email,password:body.password,name:me.name}))}catch{}
+      form.remove();closeModal();
       toast(`Xush kelibsiz, ${me.name}!`);await loadAll();if(then)then();
     }catch(err){
       if(reg&&err.status===409){renderAuth('login','Siz bu email bilan avval ro\'yxatdan o\'tgansiz. Qayta ro\'yxatdan o\'tish shart emas — parolingizni kiriting.',body.email);mbody.querySelector('input[name=password]').focus();return}
