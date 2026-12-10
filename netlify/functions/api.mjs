@@ -42,6 +42,9 @@ const safeEqual = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const isStaff = u => !!u && (u.role === 'teacher' || u.role === 'admin');
 const isFree = u => !!u && u.role === 'teacher';
+// Netlify sozlamasidagi ADMIN_EMAILS ro'yxatidagi emaillar har doim administrator bo'ladi
+const ADMINS = () => new Set(String(process.env.ADMIN_EMAILS || '').toLowerCase().split(/[\s,;]+/).filter(Boolean));
+const withRole = u => (u && ADMINS().has(String(u.email).toLowerCase()) ? { ...u, role: 'admin' } : u);
 const publicUser = u => u && ({ id: u.id, name: u.name, email: u.email, role: u.role, created: u.created });
 const certJson = c => c && { id: c.id, name: c.name, avg: c.avg, issued: c.issued };
 const fileSecret = siteId => crypto.createHash('sha256').update('ta-files:' + (siteId || 'local')).digest('hex').slice(0, 24);
@@ -54,8 +57,8 @@ const failedLogins = new Map(), aiHits = new Map();
 function makeDb(store) {
   return {
     get: k => store.get(k), set: (k, v) => store.set(k, v), del: k => store.del(k), keys: p => store.keys(p),
-    async user(id) { return id ? store.get('u/' + id) : null; },
-    async allUsers() { return (await Promise.all((await store.keys('u/')).map(k => store.get(k)))).filter(Boolean); },
+    async user(id) { return id ? withRole(await store.get('u/' + id)) : null; },
+    async allUsers() { return (await Promise.all((await store.keys('u/')).map(k => store.get(k)))).filter(Boolean).map(withRole); },
     async prog(uid) { return (await store.get('p/' + uid)) || {}; },
     async cfg() {
       let c = await store.get('cfg');
@@ -128,7 +131,7 @@ route('POST', '/api/register', async x => {
   const u = { id, name, email, pass: hashPassword(pw), role, created: now() };
   await x.db.set('u/' + id, u); await x.db.set('e/' + email, { id });
   await newSession(x, id);
-  return { user: publicUser(u) };
+  return { user: publicUser(withRole(u)) };
 });
 route('POST', '/api/login', async x => {
   const r = failedLogins.get(x.ip);
