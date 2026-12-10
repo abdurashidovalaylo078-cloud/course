@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amaliy mashg'ulot — TarmoqAkademiya</title>
+<script src="/i18n.js"></script>
+<script src="/practice-bank.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5fb;--surface:#fff;--soft:#f1eeff;--ink:#14112b;--ink-2:#4a4766;--muted:#8a87a3;--line:#e8e5f3;--primary:#5b3fd6;--primary-soft:#ece7ff;--ok:#16a36a;--ok-soft:#ecfaf3;--bad:#e0475b;--bad-soft:#fdeef0;--mono:'JetBrains Mono',monospace;color-scheme:light}
+[data-theme=dark]{--bg:#0e0b1d;--surface:#1b1734;--soft:#221d40;--ink:#eceaff;--ink-2:#b8b3d9;--muted:#8a85ad;--line:#2d2852;--primary:#8f78ff;--primary-soft:#2a2357;--ok:#2fca8a;--ok-soft:#0f2e22;--bad:#ff6b7f;--bad-soft:#3a1521;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:10px;height:62px}
+.w{max-width:980px;margin:0 auto;padding:0 18px}
+.back{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.back:hover,.ib:hover{border-color:var(--primary);color:var(--primary)}
+.sp{flex:1}
+.ib{height:38px;min-width:38px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:800;font-size:12px}
+.hero{padding:34px 0 10px}
+.eb{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
+h1{font-size:clamp(24px,3.5vw,34px);font-weight:800;letter-spacing:-.02em;margin:6px 0 8px;line-height:1.15}
+.lead{color:var(--ink-2);max-width:720px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.steps a{font-size:13px;font-weight:700;padding:7px 12px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.steps a:hover{border-color:var(--primary);color:var(--primary)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;scroll-margin-top:80px}
+.card h2{font-size:19px;font-weight:800;margin-bottom:4px;display:flex;gap:10px;align-items:center}
+.card h2 .n{width:30px;height:30px;border-radius:9px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font:800 14px var(--mono)}
+.card .d{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+.task{background:var(--soft);border-radius:14px;padding:16px 18px;font-size:15px;margin-bottom:14px}
+.task .ip{font:700 22px var(--mono);color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{font-size:12.5px;font-weight:700;color:var(--ink-2);display:block}
+label input{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:600 14px var(--mono);background:var(--surface);color:var(--ink);outline:none}
+label input:focus{border-color:var(--primary)}
+label input.ok{border-color:var(--ok);background:var(--ok-soft)}
+label input.no{border-color:var(--bad);background:var(--bad-soft)}
+label .hint{font:600 12px var(--mono);color:var(--ok);margin-top:4px;min-height:16px;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:11px;font-weight:700;font-size:14px;border:1.5px solid var(--line);background:var(--surface)}
+.btn:hover{border-color:var(--primary);color:var(--primary)}
+.btn.p{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.p:hover{color:#fff;filter:brightness(1.08)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.score{margin-left:auto;font-weight:800;font-size:14px;color:var(--ink-2)}
+.sol{margin-top:14px;background:var(--soft);border-radius:12px;padding:14px 16px;font:500 13px/1.7 var(--mono);white-space:pre-wrap;display:none}
+.res{margin-top:12px;font-weight:700;font-size:14px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:grid;gap:8px}
+.chip{padding:11px 14px;border:1.5px solid var(--line);border-radius:11px;font:700 14px var(--mono);text-align:left;background:var(--surface)}
+.chip:hover{border-color:var(--primary)}
+.chip.sel{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+.chip.done{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);cursor:default}
+.chip.err{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--primary);transition:width .3s}
+.qn{font:700 12px var(--mono);color:var(--muted);margin-bottom:6px}
+.qt{font-size:17px;font-weight:800;margin-bottom:14px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;font-size:14px;background:var(--surface)}
+.opt:hover:not([disabled]){border-color:var(--primary)}
+.opt .k{width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font:700 12px var(--mono);color:var(--primary);flex:none}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}.opt.no .k{background:var(--bad);color:#fff}
+.exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:13.5px;color:var(--ink-2);display:none}
+.final{text-align:center;padding:10px 0}
+.final .big{font-size:52px;font-weight:800;color:var(--primary)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#14112b;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:560px){.match{grid-template-columns:1fr 1fr}.chip{font-size:12.5px;padding:10px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <a class="back" href="/" id="back">← <span data-t="back"></span></a><span class="sp"></span>
+  <button class="ib" id="lang" translate="no"></button><button class="ib" id="theme" title="🌓">🌓</button>
+</div></header>
+<main class="w" translate="no">
+  <section class="hero">
+    <div class="eb" data-t="eb"></div>
+    <h1 data-t="title"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="steps"><a href="#t1" data-t="s1"></a><a href="#t2" data-t="s2"></a><a href="#t3" data-t="s3"></a></div>
+  </section>
+
+  <section class="card" id="t1">
+    <h2><span class="n">1</span><span data-t="t1"></span></h2>
+    <p class="d" data-t="t1d"></p>
+    <div class="task" id="task"></div>
+    <div class="grid">
+      <label><span data-t="fNet"></span><input id="fNet" autocomplete="off" spellcheck="false"><span class="hint"></span></label>
+      <label><span data-t="fBc"></span><input id="fBc" autocomplete="off" spellcheck="false"><span class="hint"></span></label>
+      <label><span data-t="fFirst"></span><input id="fFirst" autocomplete="off" spellcheck="false"><span class="hint"></span></label>
+      <label><span data-t="fLast"></span><input id="fLast" autocomplete="off" spellcheck="false"><span class="hint"></span></label>
+      <label><span data-t="fHosts"></span><input id="fHosts" autocomplete="off" inputmode="numeric"><span class="hint"></span></label>
+    </div>
+    <div class="row">
+      <button class="btn p" id="check" data-t="check"></button>
+      <button class="btn" id="showSol" data-t="sol"></button>
+      <button class="btn" id="newTask" data-t="new"></button>
+      <span class="score" id="t1score"></span>
+    </div>
+    <div class="res" id="t1res"></div>
+    <div class="sol" id="solBox"></div>
+  </section>
+
+  <section class="card" id="t2">
+    <h2><span class="n">2</span><span data-t="t2"></span></h2>
+    <p class="d" data-t="t2d"></p>
+    <div class="match"><div class="mcol" id="mL"></div><div class="mcol" id="mR"></div></div>
+    <div class="row"><button class="btn" id="mNew" data-t="again"></button><span class="score" id="mScore"></span></div>
+  </section>
+
+  <section class="card" id="t3">
+    <h2><span class="n">3</span><span data-t="t3"></span></h2>
+    <p class="d" data-t="t3d"></p>
+    <div id="quiz"></div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const T={
+ back:{uz:'Saytga qaytish',en:'Back to the site',ru:'Назад на сайт'},
+ eb:{uz:"Amaliy mashg'ulot · 3-modul",en:'Practical session · Module 3',ru:'Практическое занятие · Модуль 3'},
+ title:{uz:"Tarmoqni bo'lish: IPv4 subnetting",en:'Dividing a network: IPv4 subnetting',ru:'Разбиение сети: IPv4 subnetting'},
+ lead:{uz:"Interaktiv mashg'ulot uch qismdan iborat: har safar yangi hosil qilinadigan subnetting topshiriqlari, prefiks va maskani moslashtirish hamda 15 ta savoldan iborat test banki. Har bir javob darhol tekshiriladi va izohlanadi.",en:'This interactive session has three parts: freshly generated subnetting tasks, matching prefixes to masks, and a 15-question test bank. Every answer is checked and explained instantly.',ru:'Интерактивное занятие из трёх частей: каждый раз новые задачи на разбиение сети, сопоставление префиксов и масок и банк тестов из 15 вопросов. Каждый ответ сразу проверяется и объясняется.'},
+ s1:{uz:'1. Subnetting topshiriqlari',en:'1. Subnetting tasks',ru:'1. Задачи на подсети'},s2:{uz:'2. Prefiks ↔ maska',en:'2. Prefix ↔ mask',ru:'2. Префикс ↔ маска'},s3:{uz:'3. Test banki (15 savol)',en:'3. Test bank (15 questions)',ru:'3. Банк тестов (15 вопросов)'},
+ t1:{uz:'Subnetni hisoblang',en:'Calculate the subnet',ru:'Вычислите подсеть'},
+ t1d:{uz:"Berilgan IP manzil va prefiks uchun tarmoq manzili, broadcast manzili, birinchi va oxirgi xost hamda foydalaniladigan xostlar sonini toping. Har bir topshiriq tasodifiy hosil qilinadi.",en:'For the given IP address and prefix, find the network address, broadcast address, first and last host and the number of usable hosts. Every task is generated randomly.',ru:'Для данного IP-адреса и префикса найдите адрес сети, широковещательный адрес, первый и последний хост и число рабочих хостов. Каждая задача генерируется случайно.'},
+ task:{uz:'Xost manzili:',en:'Host address:',ru:'Адрес хоста:'},
+ fNet:{uz:'Tarmoq manzili',en:'Network address',ru:'Адрес сети'},fBc:{uz:'Broadcast manzili',en:'Broadcast address',ru:'Широковещательный адрес'},
+ fFirst:{uz:'Birinchi xost',en:'First host',ru:'Первый хост'},fLast:{uz:'Oxirgi xost',en:'Last host',ru:'Последний хост'},fHosts:{uz:'Xostlar soni',en:'Number of hosts',ru:'Число хостов'},
+ check:{uz:'Tekshirish',en:'Check',ru:'Проверить'},sol:{uz:"Yechimni ko'rsatish",en:'Show solution',ru:'Показать решение'},new:{uz:'Yangi topshiriq',en:'New task',ru:'Новая задача'},
+ solved:{uz:'Topshiriqlar',en:'Tasks solved',ru:'Решено задач'},
+ allOk:{uz:"Barakalla! Hammasi to'g'ri.",en:'Well done! Everything is correct.',ru:'Отлично! Всё верно.'},
+ someNo:{uz:"Ba'zi javoblar noto'g'ri — qizil maydonlarni qayta hisoblang.",en:'Some answers are wrong — recalculate the red fields.',ru:'Некоторые ответы неверны — пересчитайте красные поля.'},
+ t2:{uz:'Prefiksni maskaga moslang',en:'Match each prefix to its mask',ru:'Сопоставьте префикс и маску'},
+ t2d:{uz:'Chapdan prefiksni, so\'ng o\'ngdan unga mos subnet maskani tanlang.',en:'Pick a prefix on the left, then the matching subnet mask on the right.',ru:'Выберите префикс слева, затем подходящую маску справа.'},
+ again:{uz:'Qaytadan',en:'Restart',ru:'Заново'},matched:{uz:'Moslandi',en:'Matched',ru:'Сопоставлено'},
+ t3:{uz:'Test banki',en:'Test bank',ru:'Банк тестов'},
+ t3d:{uz:"15 ta savol. Har bir javobdan keyin to'g'ri javob va hisob-kitob ko'rsatiladi.",en:'15 questions. The correct answer and the calculation are shown after each answer.',ru:'15 вопросов. После каждого ответа показывается верный ответ и расчёт.'},
+ q:{uz:'SAVOL',en:'QUESTION',ru:'ВОПРОС'},next:{uz:'Keyingi savol →',en:'Next question →',ru:'Следующий вопрос →'},fin:{uz:'Natijani ko\'rish →',en:'See the result →',ru:'Посмотреть результат →'},
+ ok:{uz:"To'g'ri!",en:'Correct!',ru:'Верно!'},no:{uz:"Noto'g'ri.",en:'Wrong.',ru:'Неверно.'},
+ result:{uz:'NATIJA',en:'RESULT',ru:'РЕЗУЛЬТАТ'},restart:{uz:'Testni qaytadan ishlash',en:'Retake the test',ru:'Пройти заново'},
+ saved:{uz:'Natijangiz profilingizda saqlandi.',en:'Your result was saved to your profile.',ru:'Результат сохранён в вашем профиле.'},
+ notSaved:{uz:'Natija saqlanishi uchun saytda tizimga kiring.',en:'Log in on the site to save your result.',ru:'Войдите на сайте, чтобы сохранить результат.'},
+ great:{uz:"A'lo natija!",en:'Excellent result!',ru:'Отличный результат!'},good:{uz:"Yaxshi natija. Xato qilgan savollaringiz izohlarini qayta ko'rib chiqing.",en:'Good result. Review the explanations for the questions you missed.',ru:'Хороший результат. Просмотрите пояснения к ошибочным вопросам.'},
+ low:{uz:"«Subnetting asoslari» darsining nazariy materialini qayta o'qib, testni yana ishlang.",en:'Re-read the “Subnetting basics” theory and take the test again.',ru:'Перечитайте теорию урока «Основы разбиения на подсети» и пройдите тест снова.'},
+ sTitle:{uz:'Yechim',en:'Solution',ru:'Решение'}
+};
+const L=()=>window.LANG||'uz',t=k=>(T[k]||{})[L()]||(T[k]||{}).uz||k;
+let tt;const toast=m=>{const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2800)};
+let me=null;fetch('/api/me',{credentials:'same-origin'}).then(r=>r.json()).then(d=>{me=d.user}).catch(()=>{});
+const post=(u,j)=>me?fetch(u,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(j||{})}).catch(()=>{}):Promise.resolve();
+
+/* ---------- 1. Subnetting topshiriqlari ---------- */
+const ip2n=s=>s.split('.').reduce((a,p)=>(a<<8|+p)>>>0,0)>>>0,n2ip=n=>[24,16,8,0].map(s=>(n>>>s)&255).join('.');
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+let cur=null,solved=0;
+function genTask(){
+  const base=[()=>`192.168.${r(0,255)}.${r(1,254)}`,()=>`10.${r(0,255)}.${r(0,255)}.${r(1,254)}`,()=>`172.${r(16,31)}.${r(0,255)}.${r(1,254)}`][r(0,2)]();
+  const prefix=r(0,9)<7?r(24,30):r(20,23);
+  const ip=ip2n(base),mask=(0xFFFFFFFF<<(32-prefix))>>>0,net=(ip&mask)>>>0,bc=(net|(~mask>>>0))>>>0;
+  cur={ip:base,prefix,mask:n2ip(mask),net:n2ip(net),bc:n2ip(bc),first:n2ip(net+1),last:n2ip(bc-1),hosts:2**(32-prefix)-2,block:prefix>=24?2**(32-prefix):2**(24-prefix)};
+  // "ip" xost manzili bo'lishi kerak (tarmoq/broadcast emas)
+  if(cur.ip===cur.net||cur.ip===cur.bc)return genTask();
+  drawTask();
+}
+function drawTask(){
+  document.getElementById('task').innerHTML=`${t('task')} <span class="ip">${cur.ip}/${cur.prefix}</span>`;
+  ['fNet','fBc','fFirst','fLast','fHosts'].forEach(id=>{const i=document.getElementById(id);i.value='';i.className='';i.nextElementSibling.textContent=''});
+  document.getElementById('t1res').textContent='';document.getElementById('solBox').style.display='none';
+  document.getElementById('t1score').textContent=`${t('solved')}: ${solved}`;
+}
+function checkTask(){
+  const want={fNet:cur.net,fBc:cur.bc,fFirst:cur.first,fLast:cur.last,fHosts:String(cur.hosts)};let all=true;
+  for(const [id,v] of Object.entries(want)){const i=document.getElementById(id),okk=i.value.trim().replace(/\s+/g,'')===v;i.className=okk?'ok':'no';i.nextElementSibling.textContent=okk?'':'';if(!okk)all=false}
+  const res=document.getElementById('t1res');res.textContent=all?t('allOk'):t('someNo');res.style.color=all?'var(--ok)':'var(--bad)';
+  if(all&&!cur.counted){cur.counted=true;solved++;document.getElementById('t1score').textContent=`${t('solved')}: ${solved}`;post('/api/practice/task')}
+}
+function showSolution(){
+  const c=cur,octet=c.prefix>=24?4:3,hb=32-c.prefix;
+  const lines={
+   uz:[`1) /${c.prefix} → maska ${c.mask}`,`2) Xost bitlari: 32 − ${c.prefix} = ${hb}`,`3) Xostlar soni: 2^${hb} − 2 = ${c.hosts}`,`4) Blok o'lchami (${octet}-oktetda): ${c.block}`,`5) Tarmoq manzili: ${c.net}`,`6) Broadcast: ${c.bc} (keyingi tarmoqdan bitta oldin)`,`7) Xostlar: ${c.first} — ${c.last}`],
+   en:[`1) /${c.prefix} → mask ${c.mask}`,`2) Host bits: 32 − ${c.prefix} = ${hb}`,`3) Hosts: 2^${hb} − 2 = ${c.hosts}`,`4) Block size (octet ${octet}): ${c.block}`,`5) Network address: ${c.net}`,`6) Broadcast: ${c.bc} (one before the next network)`,`7) Hosts: ${c.first} — ${c.last}`],
+   ru:[`1) /${c.prefix} → маска ${c.mask}`,`2) Биты хоста: 32 − ${c.prefix} = ${hb}`,`3) Хостов: 2^${hb} − 2 = ${c.hosts}`,`4) Размер блока (${octet}-й октет): ${c.block}`,`5) Адрес сети: ${c.net}`,`6) Широковещательный: ${c.bc} (на один меньше следующей сети)`,`7) Хосты: ${c.first} — ${c.last}`]};
+  const box=document.getElementById('solBox');box.textContent=t('sTitle')+'\n'+lines[L()].join('\n');box.style.display='block';
+  const want={fNet:c.net,fBc:c.bc,fFirst:c.first,fLast:c.last,fHosts:String(c.hosts)};
+  for(const [id,v] of Object.entries(want))document.getElementById(id).nextElementSibling.textContent='✓ '+v;
+}
+document.getElementById('check').onclick=checkTask;document.getElementById('showSol').onclick=showSolution;document.getElementById('newTask').onclick=genTask;
+document.querySelectorAll('#t1 input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')checkTask()}));
+
+/* ---------- 2. Prefiks ↔ maska ---------- */
+let mSel=null,mDone=0,mPairs=[];
+function genMatch(){
+  const all=[];for(let p=20;p<=30;p++)all.push(p);
+  mPairs=all.sort(()=>Math.random()-.5).slice(0,6).map(p=>({p,m:n2ip((0xFFFFFFFF<<(32-p))>>>0)}));mDone=0;mSel=null;
+  const right=[...mPairs].sort(()=>Math.random()-.5);
+  document.getElementById('mL').innerHTML=mPairs.map(x=>`<button class="chip" data-p="${x.p}">/${x.p}</button>`).join('');
+  document.getElementById('mR').innerHTML=right.map(x=>`<button class="chip" data-m="${x.p}">${x.m}</button>`).join('');
+  document.getElementById('mScore').textContent=`${t('matched')}: 0/6`;
+}
+document.querySelector('.match').onclick=e=>{
+  const b=e.target.closest('.chip');if(!b||b.classList.contains('done'))return;
+  if(b.dataset.p){document.querySelectorAll('[data-p]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');mSel=b;return}
+  if(!mSel){toast(t('t2d'));return}
+  if(b.dataset.m===mSel.dataset.p){b.classList.add('done');mSel.classList.remove('sel');mSel.classList.add('done');mSel=null;mDone++;
+    document.getElementById('mScore').textContent=`${t('matched')}: ${mDone}/6`;if(mDone===6)toast(t('allOk'))}
+  else{b.classList.remove('err');void b.offsetWidth;b.classList.add('err')}
+};
+document.getElementById('mNew').onclick=genMatch;
+
+/* ---------- 3. Test banki ---------- */
+const BANK=window.PRACTICE_BANK||[];let qi=0,score=0,order=[],posted=false,picked=null;
+function startQuiz(){order=BANK.map((_,i)=>i).sort(()=>Math.random()-.5);qi=0;score=0;posted=false;picked=null;drawQ()}
+function drawQ(){
+  const box=document.getElementById('quiz');
+  if(qi>=order.length){
+    const pct=Math.round(score/order.length*100);
+    box.innerHTML=`<div class="prog"><i style="width:100%"></i></div><div class="final"><div class="qn">${t('result')}</div><div class="big">${score}/${order.length}</div><p style="color:var(--ink-2);margin:6px 0 18px">${pct}% · ${pct>=85?t('great'):pct>=60?t('good'):t('low')}</p><button class="btn p" id="qAgain">${t('restart')}</button><p class="note">${me?t('saved'):t('notSaved')}</p></div>`;
+    document.getElementById('qAgain').onclick=startQuiz;if(!posted){posted=true;post('/api/practice/result',{score,total:order.length})}return;
+  }
+  const q=BANK[order[qi]],l=L();
+  box.innerHTML=`<div class="prog"><i style="width:${qi/order.length*100}%"></i></div><div class="qn">${t('q')} ${qi+1} / ${order.length}</div><div class="qt">${q.q[l]}</div>
+    <div class="opts">${q.o[l].map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span>${o}</button>`).join('')}</div>
+    <div class="exp" id="exp"></div><div class="row"><span class="score">${score} ✓</span><button class="btn p" id="qNext" style="visibility:hidden">${qi===order.length-1?t('fin'):t('next')}</button></div>`;
+  const show=(i)=>{const bs=box.querySelectorAll('.opt');bs.forEach(x=>x.disabled=true);
+    bs[q.a].classList.add('ok');if(i!==q.a)bs[i].classList.add('no');
+    const ex=document.getElementById('exp');ex.style.display='block';ex.innerHTML=`<b style="color:${i===q.a?'var(--ok)':'var(--bad)'}">${i===q.a?t('ok'):t('no')}</b> ${q.e[l]}`;
+    box.querySelector('.score').textContent=`${score} ✓`;document.getElementById('qNext').style.visibility='visible'};
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(picked!==null)return;picked=+b.dataset.i;if(picked===q.a)score++;show(picked)});
+  if(picked!==null)show(picked);   // til almashganda javob holati saqlanadi
+  document.getElementById('qNext').onclick=()=>{qi++;picked=null;drawQ()};
+}
+
+/* ---------- til / mavzu ---------- */
+function applyLang(){
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.getElementById('lang').textContent='🌐 '+L().toUpperCase();document.title=t('title')+' — TarmoqAkademiya';
+  if(cur)drawTask();genMatchLabels();if(order.length)drawQ();
+}
+function genMatchLabels(){document.getElementById('mScore').textContent=`${t('matched')}: ${mDone}/6`}
+document.getElementById('lang').onclick=()=>{const ls=['uz','en','ru'];setLang(ls[(ls.indexOf(L())+1)%3])};
+document.addEventListener('langchange',applyLang);
+document.getElementById('theme').onclick=()=>toggleTheme();
+genTask();genMatch();startQuiz();applyLang();
+</script>
+</body>
+</html>

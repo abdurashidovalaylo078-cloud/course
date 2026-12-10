@@ -1,0 +1,7 @@
+# Shaxsiy ma'lumotlar bazasi va yuklangan videolar internetga chiqmasin
+data/
+# Faqat shu kompyuter uchun (Windows avtomatik ishga tushirish)
+tizim/
+node_modules/
+*.log
+.claude/

@@ -1,0 +1,20 @@
+# Render.com uchun sozlama (Blueprint). Render bu faylni o'qib, serverni o'zi yaratadi.
+services:
+  - type: web
+    name: tarmoqakademiya
+    runtime: node
+    plan: starter            # doimiy disk faqat pullik rejada ishlaydi
+    buildCommand: "true"     # tashqi paketlar yo'q — yig'ish shart emas
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATA_DIR        # foydalanuvchilar, natijalar va sertifikatlar shu diskda saqlanadi
+        value: /var/data
+      - key: SECURE_COOKIES  # Render HTTPS orqali ishlaydi
+        value: "1"
+    disk:
+      name: tarmoqakademiya-data
+      mountPath: /var/data
+      sizeGB: 1
