@@ -370,13 +370,6 @@ footer .about{font-size:13.5px;margin:16px 0 18px;max-width:280px}
 .auth-form label{display:grid;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
 .auth-form input{padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:500 15px 'Plus Jakarta Sans',sans-serif;color:var(--ink);outline:none}
 .auth-form input:focus{border-color:var(--primary)}
-.pw-wrap{position:relative;display:block}
-.pw-wrap input{width:100%;box-sizing:border-box;padding-right:48px}
-.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}
-.pw-eye:hover{color:var(--primary);background:var(--primary-soft)}
-.pw-eye .pw-slash{display:none}
-.pw-eye.on{color:var(--primary)}
-.pw-eye.on .pw-slash{display:inline}
 .auth-form small{font-weight:500;color:var(--muted)}
 .auth-form details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--primary);margin-bottom:10px}
 .auth-form .btn{justify-content:center;padding:14px}
@@ -965,17 +958,13 @@ function renderAuth(mode,msg,emailVal){
     <form id="authForm" class="auth-form" novalidate>
       ${reg?'<label>Ism va familiya<input name="name" autocomplete="name" maxlength="60" required></label>':''}
       <label>Email<input name="email" type="email" autocomplete="${reg?'email':'username'}" maxlength="120" required value="${esc(em)}"></label>
-      <label>Parol<span class="pw-wrap"><input name="password" type="password" autocomplete="${reg?'new-password':'current-password'}" minlength="6" required><button type="button" class="pw-eye" title="Parolni ko'rsatish" aria-label="Parolni ko'rsatish" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="pw-slash" d="M3 3l18 18"/></svg></button></span>${reg?'<small>Kamida 6 belgi</small>':''}</label>
+      <label>Parol<input name="password" type="password" autocomplete="${reg?'new-password':'current-password'}" minlength="6" required>${reg?'<small>Kamida 6 belgi</small>':''}</label>
       ${reg?`<details><summary>Men o'qituvchiman</summary><label>O'qituvchi kodi<input name="teacherCode" autocomplete="off" placeholder="Administrator bergan kod"><small>Kod server ishga tushganda konsolda ko'rsatiladi.</small></label></details>`:''}
       <div class="auth-err" id="authErr" role="alert"></div>
       <button class="btn btn-primary" type="submit">${reg?"Ro'yxatdan o'tish":'Kirish'}</button>
     </form>`;
   mbody.querySelectorAll('.auth-tabs button').forEach(b=>b.onclick=()=>renderAuth(b.dataset.m,msg));
   const form=mbody.querySelector('#authForm');
-  // Parolni ko'rsatish / yashirish
-  const eye=form.querySelector('.pw-eye'),pw=form.querySelector('input[name=password]');
-  eye.onclick=()=>{const show=pw.type==='password';pw.type=show?'text':'password';eye.classList.toggle('on',show);eye.setAttribute('aria-pressed',show);
-    const t=show?"Parolni yashirish":"Parolni ko'rsatish";eye.title=t;eye.setAttribute('aria-label',t);pw.focus()};
   form.onsubmit=async e=>{
     e.preventDefault();
     const body=Object.fromEntries(new FormData(form));if(!body.teacherCode)delete body.teacherCode;
