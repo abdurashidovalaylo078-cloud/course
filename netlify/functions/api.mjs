@@ -411,19 +411,19 @@ export async function handle(req, { store, siteId, ip }) {
 }
 
 /* ---------- Netlify kirish nuqtasi ---------- */
-let blobStore = null;
+let blobsLib = null;
 export default async (req, context) => {
-  if (!blobStore) {
-    const { getStore } = await import('@netlify/blobs');
-    const s = getStore({ name: 'tarmoqakademiya', consistency: 'strong' });
-    const enc = k => encodeURIComponent(k);
-    blobStore = {
-      get: k => s.get(enc(k), { type: 'json' }).then(v => v ?? null),
-      set: (k, v) => s.setJSON(enc(k), v),
-      del: k => s.delete(enc(k)),
-      keys: async p => { const out = []; for await (const page of s.list({ prefix: enc(p), paginate: true })) for (const b of page.blobs) out.push(decodeURIComponent(b.key)); return out; }
-    };
-  }
-  return handle(req, { store: blobStore, siteId: context?.site?.id, ip: context?.ip });
+  // Ombor har bir so'rovda qaytadan olinadi: Netlify bergan kirish kaliti vaqtinchalik (taxminan 1 soat),
+  // uni saqlab qo'ysak "Token expired" xatosi chiqadi.
+  blobsLib ||= await import('@netlify/blobs');
+  const s = blobsLib.getStore({ name: 'tarmoqakademiya', consistency: 'strong' });
+  const enc = k => encodeURIComponent(k);
+  const store = {
+    get: k => s.get(enc(k), { type: 'json' }).then(v => v ?? null),
+    set: (k, v) => s.setJSON(enc(k), v),
+    del: k => s.delete(enc(k)),
+    keys: async p => { const out = []; for await (const page of s.list({ prefix: enc(p), paginate: true })) for (const b of page.blobs) out.push(decodeURIComponent(b.key)); return out; }
+  };
+  return handle(req, { store, siteId: context?.site?.id, ip: context?.ip });
 };
 export const config = { path: '/api/*' };
